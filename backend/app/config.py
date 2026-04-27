@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -40,7 +41,14 @@ FEATURE_COLUMNS = [
 
 SAMPLE_COLUMNS = [*FEATURE_COLUMNS, "Class"]
 
-CORS_ORIGINS = [
+CORS_ORIGINS_ENV = os.getenv("CORS_ORIGINS", "")
+DEFAULT_CORS_ORIGINS = [
     "http://localhost:5173",
     "http://localhost:3000",
 ]
+
+CORS_ORIGINS = (
+    [origin.strip() for origin in CORS_ORIGINS_ENV.split(",") if origin.strip()]
+    or DEFAULT_CORS_ORIGINS
+)
+CORS_ALLOW_CREDENTIALS = "*" not in CORS_ORIGINS
